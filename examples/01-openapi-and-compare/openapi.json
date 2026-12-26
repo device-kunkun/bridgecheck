@@ -1,0 +1,63 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Tickets Example API",
+    "version": "1.0.0"
+  },
+  "components": {
+    "parameters": {
+      "TagFilter": {
+        "name": "tags",
+        "in": "query",
+        "style": "form",
+        "explode": false,
+        "schema": {
+          "type": "array",
+          "items": { "type": "string" }
+        }
+      }
+    }
+  },
+  "paths": {
+    "/tickets": {
+      "get": {
+        "operationId": "listTickets",
+        "parameters": [
+          { "$ref": "#/components/parameters/TagFilter" }
+        ],
+        "responses": {
+          "200": {
+            "description": "Filtered tickets",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/tickets/{ticketId}": {
+      "get": {
+        "operationId": "getTicket",
+        "parameters": [
+          {
+            "name": "ticketId",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Found ticket",
+            "content": {
+              "application/json": {}
+            }
+          },
+          "404": {
+            "description": "Missing ticket"
+          }
+        }
+      }
+    }
+  }
+}

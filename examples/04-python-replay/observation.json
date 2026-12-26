@@ -1,0 +1,21 @@
+{
+  "steps": {
+    "create": {
+      "method": "POST",
+      "body": {
+        "taskUid": 2,
+        "batchUid": 2,
+        "status": "enqueued"
+      }
+    },
+    "read": {
+      "method": "GET",
+      "body": {
+        "uid": 2,
+        "batchUid": 2,
+        "status": "succeeded",
+        "type": "dumpCreation"
+      }
+    }
+  }
+}

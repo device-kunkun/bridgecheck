@@ -1,0 +1,25 @@
+{
+  "baselineValid": true,
+  "preconditionsMatched": true,
+  "steps": {
+    "listTickets": {
+      "request": {
+        "method": "GET",
+        "path": "/tickets",
+        "query": [["tags", "urgent,billing"]]
+      },
+      "response": {
+        "status": 200
+      }
+    },
+    "getTicket": {
+      "request": {
+        "method": "GET",
+        "path": "/tickets/42"
+      },
+      "response": {
+        "status": 404
+      }
+    }
+  }
+}

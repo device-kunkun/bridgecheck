@@ -1,0 +1,38 @@
+{
+  "preconditionsMatched": true,
+  "steps": {
+    "listTickets": {
+      "request": {
+        "method": "GET",
+        "path": "/tickets",
+        "query": [["tags", "urgent,billing"]]
+      },
+      "mcpResult": {
+        "isError": false,
+        "metadata": {
+          "http": {
+            "status": 200,
+            "contentType": "application/json"
+          }
+        },
+        "content": [{ "type": "text", "text": "[]" }]
+      }
+    },
+    "getTicket": {
+      "request": {
+        "method": "GET",
+        "path": "/tickets/42"
+      },
+      "mcpResult": {
+        "isError": true,
+        "metadata": {
+          "http": {
+            "status": 404,
+            "errorClass": "not-found"
+          }
+        },
+        "content": [{ "type": "text", "text": "Ticket 42 not found" }]
+      }
+    }
+  }
+}

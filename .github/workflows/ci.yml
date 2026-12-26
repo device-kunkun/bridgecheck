@@ -1,0 +1,45 @@
+name: BridgeCheck CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+        node: [20, 22, 24]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run full test suite (Node + Python replay)
+        run: npm run test:all
+      - name: Run built-in demo
+        run: npm run demo
+      - name: Verify real npm tarball installation and CLI binary
+        shell: bash
+        run: |
+          TMPDIR_PACK=$(mktemp -d)
+          npm pack --pack-destination "$TMPDIR_PACK"
+          TGZ=$(ls "$TMPDIR_PACK"/bridgecheck-*.tgz | head -n 1)
+          INSTALL_PREFIX="$TMPDIR_PACK/prefix"
+          npm install --prefix "$INSTALL_PREFIX" "$TGZ"
+          "$INSTALL_PREFIX/node_modules/.bin/bridgecheck" --version
+          "$INSTALL_PREFIX/node_modules/.bin/bridgecheck" demo > /dev/null
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build Docker image (runs zero-dependency Node test suite)
+        run: docker build -t bridgecheck:1.0.0 .
+      - name: Run demo container without network access
+        run: docker run --rm --network=none bridgecheck:1.0.0 demo

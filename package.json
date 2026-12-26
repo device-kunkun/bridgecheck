@@ -1,0 +1,49 @@
+{
+  "name": "bridgecheck",
+  "version": "1.0.0",
+  "description": "Differential testing and controlled client-replay tool for auditing behavioral preservation in OpenAPI-to-MCP adapters.",
+  "type": "module",
+  "main": "./index.mjs",
+  "exports": {
+    ".": "./index.mjs"
+  },
+  "bin": {
+    "bridgecheck": "./bin/bridgecheck.mjs"
+  },
+  "files": [
+    "bin/",
+    "src/",
+    "docs/",
+    "examples/",
+    "test/",
+    "index.mjs",
+    "Dockerfile",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md",
+    "CITATION.cff"
+  ],
+  "scripts": {
+    "test": "node --test test/bridgecheck.test.mjs",
+    "test:python": "node --test test/python-replay.test.mjs",
+    "test:all": "npm test && npm run test:python",
+    "demo": "node bin/bridgecheck.mjs demo"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "openapi",
+    "mcp",
+    "model-context-protocol",
+    "differential-testing",
+    "api-testing",
+    "test-oracle",
+    "replay-testing"
+  ],
+  "author": "Ruichen Tang <a12220362@neau.edu.cn>",
+  "license": "MIT",
+  "bugs": {
+    "email": "a12220362@neau.edu.cn"
+  }
+}

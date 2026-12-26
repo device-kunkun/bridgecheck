@@ -1,0 +1,29 @@
+{
+  "preconditionsMatched": true,
+  "steps": {
+    "listTickets": {
+      "request": {
+        "method": "GET",
+        "path": "/tickets",
+        "query": [
+          ["tags", "urgent"],
+          ["tags", "billing"]
+        ]
+      },
+      "mcpResult": {
+        "isError": false,
+        "content": [{ "type": "text", "text": "[]" }]
+      }
+    },
+    "getTicket": {
+      "request": {
+        "method": "GET",
+        "path": "/tickets/42"
+      },
+      "mcpResult": {
+        "isError": false,
+        "content": [{ "type": "text", "text": "HTTP 404: Ticket 42 not found" }]
+      }
+    }
+  }
+}

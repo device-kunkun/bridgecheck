@@ -1,0 +1,9 @@
+{
+  "operationId": "listTickets",
+  "toolName": "list_tickets",
+  "inputSchemaSha256": "0123456789abcdef0123456789abcdef0123456789abcdef0123456789abcdef",
+  "guardContext": {
+    "uniqueFingerprint": true,
+    "argumentsSchemaValid": true
+  }
+}

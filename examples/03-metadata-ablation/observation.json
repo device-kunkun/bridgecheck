@@ -1,0 +1,14 @@
+{
+  "steps": {
+    "createPlayer": {
+      "status": 201,
+      "headers": {
+        "Location": "/players/3703fab0-c17a-4933-9bad-936f8afaf1ad"
+      },
+      "body": {
+        "id": "3703fab0-c17a-4933-9bad-936f8afaf1ad",
+        "name": "Ada"
+      }
+    }
+  }
+}

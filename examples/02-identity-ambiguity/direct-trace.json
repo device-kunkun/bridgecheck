@@ -1,0 +1,14 @@
+{
+  "baselineValid": true,
+  "preconditionsMatched": true,
+  "steps": {
+    "create": {
+      "request": { "method": "POST", "path": "/projects/1/merge_requests" },
+      "response": { "status": 201, "body": { "id": 10, "iid": 21, "title": "Fix serialization" } }
+    },
+    "read": {
+      "request": { "method": "GET", "path": "/projects/1/merge_requests/21" },
+      "response": { "status": 200, "body": { "id": 10, "iid": 21, "state": "opened" } }
+    }
+  }
+}

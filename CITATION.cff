@@ -1,0 +1,26 @@
+cff-version: 1.2.0
+message: "If you use BridgeCheck in your research or engineering workflow, please cite it using the metadata below."
+title: "BridgeCheck: A Differential Testing and Client-Replay Tool for OpenAPI-to-MCP Adapters"
+version: "1.0.0"
+date-released: "2026-12-26"
+license: "MIT"
+authors:
+  - family-names: "Tang"
+    given-names: "Ruichen"
+    orcid: "https://orcid.org/0009-0002-6411-6873"
+    email: "a12220362@neau.edu.cn"
+    affiliation: "Northeast Agricultural University; Alibaba Group"
+  - family-names: "Xi"
+    given-names: "Meijuan"
+    orcid: "https://orcid.org/0009-0004-9548-7137"
+    affiliation: "Alibaba Group"
+  - family-names: "Zhang"
+    given-names: "Zongyi"
+    orcid: "https://orcid.org/0009-0005-1430-5002"
+    affiliation: "Southwest Jiaotong University; Northeast Agricultural University"
+keywords:
+  - OpenAPI
+  - Model Context Protocol
+  - differential testing
+  - client replay
+  - test oracles

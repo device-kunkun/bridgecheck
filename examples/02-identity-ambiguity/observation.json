@@ -1,0 +1,20 @@
+{
+  "steps": {
+    "create": {
+      "method": "POST",
+      "body": {
+        "id": 17,
+        "iid": 17,
+        "title": "Fix query serialization"
+      }
+    },
+    "read": {
+      "method": "GET",
+      "body": {
+        "id": 17,
+        "iid": 17,
+        "state": "opened"
+      }
+    }
+  }
+}
