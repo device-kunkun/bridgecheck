@@ -45,5 +45,10 @@
   "license": "MIT",
   "bugs": {
     "email": "a12220362@neau.edu.cn"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/device-kunkun/bridgecheck.git"
+  },
+  "homepage": "https://github.com/device-kunkun/bridgecheck/releases/tag/v1.0.0"
 }

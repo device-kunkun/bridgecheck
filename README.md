@@ -11,6 +11,14 @@ When an OpenAPI operation is exposed as an MCP tool, the backing HTTP service ma
 5. **Isolate HTTP metadata requirements** (`status` and `Location`) with a 2x2 replay ablation matrix (`bridgecheck replay-metadata`).
 6. **Compile fail-closed guard action plans** from caller-supplied operation preconditions (`bridgecheck guard-plan`) and manage concurrency-bounded, `AbortSignal`-enabled effect read-backs (`ReadbackController`).
 
+## Release v1.0.0
+
+[Repository](https://github.com/device-kunkun/bridgecheck) | [GitHub Release](https://github.com/device-kunkun/bridgecheck/releases/tag/v1.0.0) | [Tagged source](https://github.com/device-kunkun/bridgecheck/tree/v1.0.0) | [CI for the tag](https://github.com/device-kunkun/bridgecheck/actions/workflows/ci.yml?query=branch%3Av1.0.0)
+
+- Download the [software ZIP](https://github.com/device-kunkun/bridgecheck/releases/download/v1.0.0/BridgeCheck-SCP-OSP-software-v1.0.0.zip) and verify it against [SHA-256 checksums](https://github.com/device-kunkun/bridgecheck/releases/download/v1.0.0/SHA256SUMS.txt).
+- The [pre-release CI run](https://github.com/device-kunkun/bridgecheck/actions/runs/51948330482) tested Node.js 20, 22 and 24 on Linux, macOS and Windows, including Python replay and npm installation. A separate job built the Docker image and ran the demo offline.
+- For the historical v0.3 results in Section 4.2, see the [replication archive](https://github.com/device-kunkun/bridgecheck/releases/download/v1.0.0/BridgeCheck-SCP-replication.zip) and [file index](https://github.com/device-kunkun/bridgecheck/releases/download/v1.0.0/OSP-SECTION-4.2-MAP.md).
+
 ## Requirements
 
 - **Node.js >= 20.0.0** (verified on Node.js 22.23.2; zero runtime npm dependencies)
